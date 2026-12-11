@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courtside Gear | Basketball Store</title>
+    <link rel="stylesheet" href="Finalproj.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#home" class="logo">🏀 KIAN<span> BALL GEAR</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#cart">My Cart</a>
+        <a href="#orders">My Orders</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a href="#cart" class="cart-button">
+        🛒 Cart <span id="cart-count">0</span>
+    </a>
+</header>
+
+<main>
+
+    <!-- HOME SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">GOD FIRST.</p>
+
+            <h1>GODWIN.<br>
+                <span>PLAY HARD.</span>
+            </h1>
+
+            <p>
+                Get ready for the game with quality basketball
+                equipment. Find your perfect gear and take
+                your performance to the next level.
+            </p>
+
+            <a href="#products" class="primary-btn">
+                SHOP NOW →
+            </a>
+        </div>
+
+        <div class="hero-ball">🏀</div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="section" id="products">
+
+        <div class="section-heading">
+            <div>
+                <p class="tagline">OUR COLLECTION</p>
+                <h2>Basketball Equipment</h2>
+            </div>
+
+            <input
+                type="search"
+                id="product-search"
+                placeholder="🔍 Search products..."
+            >
+        </div>
+
+        <div class="categories" id="categories">
+            <button class="category active" data-category="All">All</button>
+            <button class="category" data-category="Basketball">Basketballs</button>
+            <button class="category" data-category="Footwear">Footwear</button>
+            <button class="category" data-category="Apparel">Apparel</button>
+            <button class="category" data-category="Accessories">Accessories</button>
+        </div>
+
+        <div class="product-grid" id="product-list"></div>
+
+    </section>
+
+
+    <section class="section cart-section" id="cart">
+
+        <div class="section-heading">
+            <div>
+                <p class="tagline">YOUR SELECTION</p>
+                <h2>Shopping Cart 🛒</h2>
+            </div>
+        </div>
+
+        <div class="cart-layout">
+
+            <div class="cart-box">
+                <div id="cart-items">
+                    <p class="empty-message">
+                        Your cart is empty. Start shopping!
+                    </p>
+                </div>
+            </div>
+
+            <div class="checkout-box">
+
+                <h3>Order Summary</h3>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">₱0.00</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Delivery Fee</span>
+                    <strong id="delivery">₱50.00</strong>
+                </div>
+
+                <hr>
+
+                <div class="summary-line total-line">
+                    <span>Total</span>
+                    <strong id="total">₱0.00</strong>
+                </div>
+
+                <h3 class="form-title">Customer Information</h3>
+
+                <form id="checkout-form">
+
+                    <label for="customer-name">Full Name</label>
+                    <input
+                        type="text"
+                        id="customer-name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                    <label for="customer-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="customer-email"
+                        placeholder="example@email.com"
+                        required
+                    >
+
+                    <label for="customer-phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="customer-phone"
+                        placeholder="09XXXXXXXXX"
+                        pattern="09[0-9]{9}"
+                        maxlength="11"
+                        required
+                    >
+
+                    <label for="customer-address">Delivery Address</label>
+                    <textarea
+                        id="customer-address"
+                        placeholder="Enter your complete address"
+                        rows="3"
+                        required
+                    ></textarea>
+
+                    <label for="payment-method">Payment Method</label>
+                    <select id="payment-method" required>
+                        <option value="">Select payment method</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="GCash (Simulated)">GCash (Simulated)</option>
+                    </select>
+
+                    <button type="submit" class="primary-btn full-btn">
+                        PLACE ORDER →
+                    </button>
+
+                    <p class="small-note">
+                        * Demonstration only. No actual payment will be processed.
+                    </p>
+
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ORDER CONFIRMATION -->
+    <section class="section confirmation-section" id="confirmation" hidden>
+        <div class="confirmation-card">
+            <div class="success-icon">✓</div>
+
+            <p class="tagline">ORDER SUCCESSFUL</p>
+            <h2>Thank You for Your Order!</h2>
+
+            <p>Your order has been successfully recorded.</p>
+
+            <div class="order-info">
+                <p>Order Number: <strong id="confirmation-id"></strong></p>
+                <p>Customer: <strong id="confirmation-name"></strong></p>
+                <p>Total: <strong id="confirmation-total"></strong></p>
+                <p>Status: <strong>Pending</strong></p>
+            </div>
+
+            <a href="#orders" class="primary-btn">
+                VIEW MY ORDERS
+            </a>
+        </div>
+    </section>
+
+    <section class="section" id="orders">
+
+        <div class="section-heading">
+            <div>
+                <p class="tagline">TRANSACTION HISTORY</p>
+                <h2>Order Management</h2>
+            </div>
+        </div>
+
+        <div class="order-controls">
+            <input
+                type="search"
+                id="order-search"
+                placeholder="🔍 Search order number or customer..."
+            >
+
+            <select id="status-filter">
+                <option value="All">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+        </div>
+
+        <div id="orders-list">
+            <p class="empty-message">No orders found.</p>
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div>
+            <p class="tagline">ABOUT OUR STORE</p>
+            <h2>Built for the Love of Basketball.</h2>
+
+            <p>
+                Courtside Gear is a sample online basketball
+                equipment store designed for basketball players
+                and sports enthusiasts. We offer basketballs,
+                footwear, apparel, and accessories to support
+                every player's game.
+            </p>
+        </div>
+
+        <div class="about-icon">🏀</div>
+    </section>
+
+</main>
+
+<footer>
+    <h3>🏀 COURTSIDE GEAR</h3>
+    <p>Gear Up. Play Hard. Stay Ready.</p>
+    <p>© 2026 Courtside Gear | Student Final Project</p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="Finalproj.js"></script>
+</body>
+</html>
